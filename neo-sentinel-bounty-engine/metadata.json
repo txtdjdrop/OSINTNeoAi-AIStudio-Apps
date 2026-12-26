@@ -1,0 +1,6 @@
+{
+  "name": "OsintNeoAi Truth Chain v1",
+  "description": "Atomic claim triangulation, Origin/Mirror HMAC gates, open bounty queue, RFC 6962 Merkle sealing, and Python add-on bundle for OsintNeoAi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

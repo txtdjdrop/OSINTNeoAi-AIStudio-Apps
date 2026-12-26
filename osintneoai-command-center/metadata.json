@@ -1,0 +1,6 @@
+{
+  "name": "OSINTNeoAi Command Center",
+  "description": "Interactive OSINT forensic audit command center, entity network graph explorer, intelligence report reader, and geo-analysis map.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
