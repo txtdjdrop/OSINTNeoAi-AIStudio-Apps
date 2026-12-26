@@ -1,6 +1,0 @@
-{
-  "name": "AI Studio WebApp",
-  "description": "A dedicated Android WebApp launcher and viewer for AI Studio apps.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
