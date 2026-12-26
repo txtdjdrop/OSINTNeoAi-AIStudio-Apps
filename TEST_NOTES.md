@@ -31,3 +31,8 @@ Build commands (ANDROID_HOME=/root/Android/Sdk JAVA_HOME=/usr/lib/jvm/java-21-op
 
 Unit tests: exports failed `testDebugUnitTest` because AI Studio left a stale scaffold `GreetingScreenshotTest` referencing a removed `Greeting` composable, and ExampleRobolectricTest asserted template app_name "My Application". Removed stale test file + updated app_name assertion to the real app label; both apps then BUILD SUCCESSFUL, tests: ExampleUnitTest 1/1 + ExampleRobolectricTest 1/1 (0 failures) each.
 APKs are attached to GitHub release (not committed to git). Release tag: aistudio-android-20261226.
+
+## Screenshot to MUI React / Android App resolution (2026-12-26)
+- Versions panel for Screenshot to MUI React (app id 5273d6b2) shows one version (Jul 22, 8:01 PM) tied to repo 1d24eb99 (Android App repo). Its download is content-identical to the aistudio-webapp source (extracted trees match; zip bytes differ only by container metadata).
+- Android App (id e633bbed) Versions panel: no version entries.
+- Therefore Screenshot to MUI React and Android App share the same underlying source; no separate source to export.
