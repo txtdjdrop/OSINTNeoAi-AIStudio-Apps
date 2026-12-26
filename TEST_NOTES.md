@@ -7,15 +7,14 @@ Web apps (neo-sentinel, command-center): Vite React TS.
 - Box had no node/npm initially; nodejs+npm install via apt in progress at push time.
 - Build/test results appended here after install completes (npm install + npm run build; sentinel also has src/lib/truthChain.test.ts).
 
-Android apps (urbanip, screenshot-mui): Kotlin/Gradle, NO gradlew wrapper in export,
-no Android SDK on this box — build not attempted; needs gradle dist + SDK (DJ/Neo lane or install SDK).
+Android apps (urbanip, aistudio-webapp): Kotlin/Gradle; no gradlew in export, but gradlew 9.3.1 wrappers were generated and built on Kali (JDK 21 + Android SDK 36.1).
 
 Katana v1.7.0 present on test box (/usr/local/bin/katana). Blood 0.0.23 present (~/.blood).
 
 ## Build results (2026-12-26, node v24.24.0 / npm 12.2.3 installed via apt)
 - neo-sentinel-bounty-engine: npm install --legacy-peer-deps (plain install ERESOLVE: export pins esbuild ^0.25.0, vite 8 wants ^0.27/^0.28) then `npm run build` PASSED (vite 1670 modules, dist/index.html 1.39kB, JS 322.92kB gzip 93.03kB, 2.64s). `npm run lint` (tsc --noEmit) fails only on missing vite/client types when deps absent; after install it is the typecheck step.
 - osintneoai-command-center: npm install --legacy-peer-deps + `npm run build` PASSED (vite 1842 modules 16.85s + esbuild dist/server.cjs 6.8kb).
-- urbanip / screenshot-mui (Android): NOT built — exports have no gradlew wrapper and no Android SDK on this box. Java 25 present. Needs gradle-wrapper generation + SDK (DJ/Neo lane or install SDK).
+- urbanip / aistudio-webapp (Android): BUILT on Kali (see "Android build results" section).
 - AI Studio WebApp + Android App: no downloadable version produced via Versions->Download (buttons absent/no-op on retry) — not in repo.
 - PC/Android Control: Access restricted to txtdjdrop (osintneoai owner) — DJ share/export pending.
 
@@ -28,7 +27,7 @@ Setup on diego-kali (DJ row 2775 sudo-yolo):
 
 Build commands (ANDROID_HOME=/root/Android/Sdk JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64):
 - urbanip-osint-scanner: ./gradlew assembleDebug -> BUILD SUCCESSFUL (39 tasks). APK 22,340,337 bytes sha256 09065ec7bc814a287eed25af6deacbc1dfdd00c3ba15da3050188fc0f48a91b0. aapt2: package com.aistudio.osintrecon.qxmpzw, label 'OSINT Recon', targetSdk 36.
-- screenshot-to-mui-react: ./gradlew assembleDebug -> BUILD SUCCESSFUL (39 tasks). APK 22,324,748 bytes sha256 b1675c25a4dce61d6034ad6c888fca76b551277ae5dc505e787407c581bec0e5. aapt2: package com.aistudio.webapp.a1d24e, label 'AI Studio WebApp', targetSdk 36.
+- aistudio-webapp: ./gradlew assembleDebug -> BUILD SUCCESSFUL (39 tasks). APK 22,324,748 bytes sha256 b1675c25a4dce61d6034ad6c888fca76b551277ae5dc505e787407c581bec0e5. aapt2: package com.aistudio.webapp.a1d24e, label 'AI Studio WebApp', targetSdk 36. NOTE: this folder was renamed from screenshot-mui because the zip downloaded as screenshot-to-mui-react is the AI Studio WebApp (metadata name "AI Studio WebApp", app id 7d9c85dc). Screenshot to MUI React: no downloadable version found.
 
 Unit tests: exports failed `testDebugUnitTest` because AI Studio left a stale scaffold `GreetingScreenshotTest` referencing a removed `Greeting` composable, and ExampleRobolectricTest asserted template app_name "My Application". Removed stale test file + updated app_name assertion to the real app label; both apps then BUILD SUCCESSFUL, tests: ExampleUnitTest 1/1 + ExampleRobolectricTest 1/1 (0 failures) each.
 APKs are attached to GitHub release (not committed to git). Release tag: aistudio-android-20261226.

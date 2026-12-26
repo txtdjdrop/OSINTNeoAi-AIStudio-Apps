@@ -9,9 +9,10 @@ Apps:
 - neo-sentinel-bounty-engine/ — Vite React TS (truth chain, merkle, tests)
 - osintneoai-command-center/ — Vite React TS + Express server
 - urbanip-osint-scanner/ — Android Kotlin/Gradle (no gradlew in export)
-- screenshot-to-mui-react/ — Android Kotlin/Gradle (no gradlew in export)
+- aistudio-webapp/ — Android Kotlin/Gradle (built on Kali; this source arrived via the zip originally named screenshot-to-mui-react; metadata name "AI Studio WebApp" id 7d9c85dc)
 
-Not exported (no downloadable version found): AI Studio WebApp, Android App
+Not exported (no downloadable version found): Android App (scaffold)
+(Screenshot to MUI React has no downloadable version; the zip named screenshot-to-mui-react is actually the AI Studio WebApp.)
 (scaffold), PC Control + Android Control (osintneoai-owned, Access restricted
 to txtdjdrop — DJ to share/export from owner session).
 
