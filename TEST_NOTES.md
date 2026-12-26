@@ -36,3 +36,6 @@ APKs are attached to GitHub release (not committed to git). Release tag: aistudi
 - Versions panel for Screenshot to MUI React (app id 5273d6b2) shows one version (Jul 22, 8:01 PM) tied to repo 1d24eb99 (Android App repo). Its download is content-identical to the aistudio-webapp source (extracted trees match; zip bytes differ only by container metadata).
 - Android App (id e633bbed) Versions panel: no version entries.
 - Therefore Screenshot to MUI React and Android App share the same underlying source; no separate source to export.
+
+## Android App source confirmation (2026-12-26)
+- The Android App page (id e633bbed) references repo 1d24eb99 (same as the Screenshot to MUI React version's repo link). Android App source is the same as the aistudio-webapp source.

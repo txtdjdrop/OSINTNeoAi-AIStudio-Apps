@@ -23,3 +23,6 @@ See TEST_NOTES.md for Kali test status. No secrets in this repo.
 - The downloaded zip for that version is content-identical to the existing `aistudio-webapp` source (extracted trees match; zip bytes differ only by container metadata).
 - The Android App's Versions panel shows no version entries.
 - Conclusion: Screenshot to MUI React and Android App share the same underlying source (repo 1d24eb99); no separate source exists.
+
+## Android App source confirmation (2026-12-26)
+- The Android App page (id e633bbed) also references repo `https://ai.studio/apps/1d24eb99-3bbd-41f5-846f-2557784c21f9` (same as the Screenshot to MUI React version). Therefore the Android App source is the same as the exported `aistudio-webapp` source; no separate source exists.
