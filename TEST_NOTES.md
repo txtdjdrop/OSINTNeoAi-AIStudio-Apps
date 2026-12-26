@@ -18,3 +18,17 @@ Katana v1.7.0 present on test box (/usr/local/bin/katana). Blood 0.0.23 present 
 - urbanip / screenshot-mui (Android): NOT built — exports have no gradlew wrapper and no Android SDK on this box. Java 25 present. Needs gradle-wrapper generation + SDK (DJ/Neo lane or install SDK).
 - AI Studio WebApp + Android App: no downloadable version produced via Versions->Download (buttons absent/no-op on retry) — not in repo.
 - PC/Android Control: Access restricted to txtdjdrop (osintneoai owner) — DJ share/export pending.
+
+## Android build results (2026-12-26, JDK 21.0.13 + Android SDK 36.1 + Gradle 9.3.1)
+Setup on diego-kali (DJ row 2775 sudo-yolo):
+- Installed cmdline-tools, accepted licenses, installed platform-tools, platforms;android-36, platforms;android-36.1, build-tools;36.1.0 to /root/Android/Sdk.
+- Installed openjdk-21-jdk-headless (Java 25 on box is JRE-only, no javac -> toolchain JAVA_COMPILER failure).
+- AGP 9.1.1 requires minimum Gradle 9.3.1 (9.3.0 rejected). Wrapper generated + set to 9.3.1 for both apps (exports had no gradlew/wrapper).
+- Exports' signingConfigs debugConfig expects <rootDir>/debug.keystore; generated standard Android debug keystore in each app root (gitignored, regen command: keytool -genkeypair -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -dname "CN=Android Debug,O=Android,C=US" -keyalg RSA -keysize 2048 -validity 10000).
+
+Build commands (ANDROID_HOME=/root/Android/Sdk JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64):
+- urbanip-osint-scanner: ./gradlew assembleDebug -> BUILD SUCCESSFUL (39 tasks). APK 22,340,337 bytes sha256 09065ec7bc814a287eed25af6deacbc1dfdd00c3ba15da3050188fc0f48a91b0. aapt2: package com.aistudio.osintrecon.qxmpzw, label 'OSINT Recon', targetSdk 36.
+- screenshot-to-mui-react: ./gradlew assembleDebug -> BUILD SUCCESSFUL (39 tasks). APK 22,324,748 bytes sha256 b1675c25a4dce61d6034ad6c888fca76b551277ae5dc505e787407c581bec0e5. aapt2: package com.aistudio.webapp.a1d24e, label 'AI Studio WebApp', targetSdk 36.
+
+Unit tests: exports failed `testDebugUnitTest` because AI Studio left a stale scaffold `GreetingScreenshotTest` referencing a removed `Greeting` composable, and ExampleRobolectricTest asserted template app_name "My Application". Removed stale test file + updated app_name assertion to the real app label; both apps then BUILD SUCCESSFUL, tests: ExampleUnitTest 1/1 + ExampleRobolectricTest 1/1 (0 failures) each.
+APKs are attached to GitHub release (not committed to git). Release tag: aistudio-android-20261226.

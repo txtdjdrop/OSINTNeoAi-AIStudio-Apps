@@ -1,0 +1,6 @@
+{
+  "name": "OSINT Recon",
+  "description": "OSINT IP geolocation, DNS resolution, and municipal infrastructure mapping dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
